@@ -1,5 +1,7 @@
 Name:       supertuxkart
 
+# set this to %%{nil} if it's not a beta release:
+# betarelease;-beta1
 %define betarelease %{nil}
 %define orgname net.supertuxkart
 %define appname supertuxkart
@@ -8,25 +10,42 @@ Name:       supertuxkart
 %define __provides_exclude_from ^%{_datadir}/%{name}/lib/.*$
 %define __requires_exclude ^lib(squish|angelscript).*$
 
+# enable SDL3's sdl2compat library instead of SDL2
+%bcond_with sdl2compat
+# per default this is installed.
+# We remove it post-install - but if you need to package it,
+# use the bcond::
+%bcond_with  angelscript
+
 Summary:    3D Kart Racing Game
 Version:    1.5
 Release:    1
 Group:      Games
 License:    GPLv3+
 URL:        https://supertuxkart.net/Main_Page
+
+# !! Release packages are ~650MB
+#Source0:    https://github.com/supertuxkart/stk-code/releases/download/%%{version}/SuperTuxKart-%%{version}-src.tar.xz
 Source0:    https://github.com/supertuxkart/stk-code/archive/refs/tags/%{version}%{betarelease}.tar.gz
 Source1:    https://github.com/supertuxkart/stk-assets-mobile/releases/download/%{version}%{betarelease}/stk-assets-lq.zip
 Source2:    %{name}.svg
 Nosource: 1
 
-Patch0:     SailfishOS-Pulseaudio.patch
-Patch1:     SailfishOS-SailJail.patch
+Patch1:       revert-1fb491f-disable-donation-button-on-mobile.patch
+
+Patch100:     SailfishOS-Pulseaudio.patch
+Patch101:     SailfishOS-SailJail.patch
 
 Requires:   %{name}-data = %{version}%{betarelease}
 
+%if %{with sdl2compat}
+BuildRequires:  pkgconfig(sdl2-compat)
+%else
 BuildRequires:  pkgconfig(sdl2)
 BuildRequires:  pkgconfig(SDL2_mixer)
 BuildRequires:  pkgconfig(SDL2_ttf)
+%endif
+
 BuildRequires:  pkgconfig(egl)
 BuildRequires:  pkgconfig(glesv2)
 BuildRequires:  pkgconfig(wayland-client)
@@ -36,6 +55,7 @@ BuildRequires:  pkgconfig(openssl)
 BuildRequires:  pkgconfig(freetype2)
 BuildRequires:  pkgconfig(harfbuzz)
 BuildRequires:  pkgconfig(libcurl)
+#BuildRequires:  pkgconfig(libenet)
 BuildRequires:  pkgconfig(libturbojpeg)
 BuildRequires:  pkgconfig(libpng)
 BuildRequires:  pkgconfig(ogg)
@@ -51,6 +71,9 @@ BuildRequires:  astc-encoder-devel
 %endif
 BuildRequires:  desktop-file-utils
 BuildRequires:  fdupes
+
+# experimental vulkan support:
+# BuildRequires: pkgconfig(shaderc)
 
 %description
 SuperTuxKart is a 3D open-source arcade racer with a variety of characters,
@@ -78,11 +101,12 @@ icon.
 %if 0%{?_chum}
 Title: SuperTuxKart
 Type: desktop-application
-PackagedBy: nephros
+PackagedBy: nephros and JimKnopfIoT
 Categories:
  - Game
 Custom:
   Repo: %{url}
+  PackagingRepo: https://github.com/sailfishos-chum/sailfish-supertuxkart.git (fetch)
 PackageIcon: https://supertuxkart.net/assets/images/logo.png
 Screenshots:
   - https://supertuxkart.net/generated/assets/wiki/STK1.3_6-800-b585c4962.jpg
@@ -94,6 +118,8 @@ Screenshots:
 Links:
   Homepage: %{url}
   Help: https://forum.sailfishos.org/t/22897
+AIScore: C
+AINote: Some patches written by or assisted-by AI. Upstream policy or code not checked.
 %endif
 
 
@@ -151,13 +177,32 @@ Provides:   %{name}-fonts = %{version}%{betarelease}
 %description fonts
 %{summary}.
 
+%if %{with angelscript}
+%package -n libangelscript
+Summary:    A game-oriented compiled scripting language
+License:    zlib
+Requires(post): /sbin/ldconfig
+Requires(postun): /sbin/ldconfig
+
+%description -n libangelscript
+%{summary}.
+
+%package -n libangelscript-devel
+Summary:    Development files for libangelscript
+License:    zlib
+Requires:   libangelscript = %{version}-%{release}
+
+%description -n libangelscript-devel
+%{summary}.
+%endif
+
 # more macros:
 %if 0%{?sailfishos_version} < 50000
 %define cmake_build %__cmake --build . %{?_smp_mflags} --verbose
 %define cmake_install DESTDIR="%{buildroot}" %__cmake --install .
 %endif
 # something breaks here in older build envs (4.4)
-#%undefine _missing_build_ids_terminate_build
+#%%undefine _missing_build_ids_terminate_build
 
 %prep
 %autosetup -p1 -n  stk-code-%{version}%{betarelease}/stk
@@ -167,6 +212,20 @@ Provides:   %{name}-fonts = %{version}%{betarelease}
 %build
 export CFLAGS="${CFLAGS} -DMESA_EGL_NO_X11_HEADERS -DEGL_NO_X11"
 export CXXFLAGS="${CXXFLAGS} -DMESA_EGL_NO_X11_HEADERS -DEGL_NO_X11"
+
+
+# Config notes:
+# if you don't set this you get a very large unstripped binary:
+# -DCMAKE_INSTALL_DO_STRIP=ON
+#
+# enet and ipv6 are mutually exclusive:
+# -DUSE_SYSTEM_ENET=ON
+# -DUSE_IPV6=OFF
+#
+# build tries to use this when a vulkan platform is detected.
+# While we have a package on (nephros) obs, building with it doesn't enable Vulkan on SFOS.
+# So turn it off for now.
+# -DNO_SHADERC=ON
 
 %cmake .  \
     -DCMAKE_BUILD_TYPE=Release \
@@ -182,7 +241,6 @@ export CXXFLAGS="${CXXFLAGS} -DMESA_EGL_NO_X11_HEADERS -DEGL_NO_X11"
     -DUSE_IPV6=ON \
     -DNO_SHADERC=ON
 
-
 %cmake_build
 
 %install
@@ -197,18 +255,21 @@ patchelf --set-rpath "%{_datadir}/%{name}/lib" %{buildroot}/usr/bin/supertuxkart
 
 install -d %{buildroot}%{_datadir}/%{name}/lib
 install -pm0644 lib/libsquish/*.so.%{squish_sover} %{buildroot}%{_datadir}/%{name}/lib/
+
+%if %{without angelscript}
 install -pm0644 %{buildroot}%{_prefix}/lib/libangelscript.so.%{angelscript_sover} %{buildroot}%{_datadir}/%{name}/lib/
 
 # remove the installed angelscript
 rm -rf %{buildroot}%{_prefix}/lib/libangelscript.*
 rm -rf %{buildroot}%{_includedir}/angelscript.h
 rm -rf %{buildroot}%{_prefix}/lib/cmake/Angelscript/
+%endif
 
 # generate some icons
 rm -rf %{buildroot}%{_datadir}/icons/hicolor
 install -d %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/
 install -pm644 %{S:2} %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/
-for size in 86 108 128 172 256 512 1024; do
+for size in 86 108 128 172 256 512; do
 sailfish_svg2png -z 1.0 -f rgba -s 1 1 1 1 1 1 ${size} %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/ %{buildroot}%{_datadir}/icons/hicolor/${size}x${size}/apps/
 done
 
@@ -242,6 +303,12 @@ desktop-file-install --delete-original       \
 
 %fdupes  %{buildroot}/ %{_datadir}/%{name}
 
+%if %{with angelscript}
+%post -n libangelscript -p /sbin/ldconfig
+
+%postun -n libangelscript -p /sbin/ldconfig
+%endif
+
 %files
 %license COPYING
 %{_bindir}/*
@@ -254,12 +321,14 @@ desktop-file-install --delete-original       \
 
 %files data
 %{_datadir}/%{name}/data/
+# separate packages, own the dir but not the content:
 %dir %{_datadir}/%{name}/data/music
 %dir %{_datadir}/%{name}/data/tracks
 %dir %{_datadir}/%{name}/data/ttf
 %exclude %{_datadir}/%{name}/data/music/*
 %exclude %{_datadir}/%{name}/data/tracks/*
 %exclude %{_datadir}/%{name}/data/ttf/*
+# unnecessary:, TODO: identify and add more to exclude, like icons
 %exclude %{_datadir}/%{name}/data/po/.gitattributes
 %exclude %{_datadir}/%{name}/data/po/.gitignore
 %exclude %{_datadir}/%{name}/data/po/update*.py
@@ -274,3 +343,13 @@ desktop-file-install --delete-original       \
 
 %files fonts
 %{_datadir}/%{name}/data/ttf/*
+
+%if %{with angelscript}
+%files -n libangelscript
+%{_prefix}/lib/libangelscript.so.*
+
+%files -n libangelscript-devel
+%{_includedir}/angelscript.h
+%{_prefix}/lib/libangelscript.so
+%{_prefix}/lib/cmake/Angelscript/
+%endif
