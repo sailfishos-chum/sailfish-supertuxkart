@@ -3,6 +3,11 @@ Name:       supertuxkart
 # set this to %%{nil} if it's not a beta release:
 # betarelease;-beta1
 %define betarelease %{nil}
+# set this so the data packages do not need to be updated when only the binary changed:
+# we can't use %%version because OBS mangles that:
+%define majmin ${version%.*.*}
+%define data_version %{majmin}
+
 %define orgname net.supertuxkart
 %define appname supertuxkart
 %define angelscript_sover 2.35.1
@@ -36,7 +41,9 @@ Patch1:       revert-1fb491f-disable-donation-button-on-mobile.patch
 Patch100:     SailfishOS-Pulseaudio.patch
 Patch101:     SailfishOS-SailJail.patch
 
-Requires:   %{name}-data = %{version}%{betarelease}
+Provides:   %{name}-bin  = %{data_version}
+
+Requires:   %{name}-data = %{data_version}
 
 %if %{with sdl2compat}
 BuildRequires:  pkgconfig(sdl2-compat)
@@ -129,11 +136,12 @@ License:    GPLv3+ and CC-BY and CC-BY-SA and Public Domain
 Group:      Games
 BuildArch:  noarch
 AutoProv:   0
-Requires:   %{name} = %{version}-%{release}
-Requires:   %{name}-music = %{version}%{betarelease}
-Requires:   %{name}-tracks = %{version}%{betarelease}
-Requires:   %{name}-fonts = %{version}%{betarelease}
-Provides:   %{name}-data = %{version}%{betarelease}
+Requires:   %{name}-bin    = %{data_version}
+
+Requires:   %{name}-music  = %{data_version}
+Requires:   %{name}-tracks = %{data_version}
+Requires:   %{name}-fonts  = %{data_version}
+Provides:   %{name}-data   = %{data_version}
 
 %description data
 %{summary}.
@@ -144,9 +152,10 @@ License:    GPLv3+ and CC-BY and CC-BY-SA and Public Domain
 Group:      Games
 BuildArch:  noarch
 AutoProv:   0
-Requires:   %{name} = %{version}-%{release}
-Requires:   %{name}-data = %{version}%{betarelease}
-Provides:   %{name}-music = %{version}%{betarelease}
+Requires:   %{name}-bin   = %{data_version}
+
+Requires:   %{name}-data  = %{data_version}
+Provides:   %{name}-music = %{data_version}
 
 %description music
 %{summary}.
@@ -157,9 +166,10 @@ License:    GPLv3+ and CC-BY and CC-BY-SA and Public Domain
 Group:      Games
 BuildArch:  noarch
 AutoProv:   0
-Requires:   %{name} = %{version}-%{release}
-Requires:   %{name}-data = %{version}%{betarelease}
-Provides:   %{name}-tracks = %{version}%{betarelease}
+Requires:   %{name}-bin    = %{data_version}
+
+Requires:   %{name}-data   = %{data_version}
+Provides:   %{name}-tracks = %{data_version}
 
 %description tracks
 %{summary}.
@@ -170,9 +180,10 @@ License:    GPLv3+ and CC-BY and CC-BY-SA and Public Domain
 Group:      Games
 BuildArch:  noarch
 AutoProv:   0
-Requires:   %{name} = %{version}-%{release}
-Requires:   %{name}-data = %{version}%{betarelease}
-Provides:   %{name}-fonts = %{version}%{betarelease}
+Requires:   %{name}-bin   = %{data_version}
+
+Requires:   %{name}-data  = %{data_version}
+Provides:   %{name}-fonts = %{data_version}
 
 %description fonts
 %{summary}.
