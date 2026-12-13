@@ -5,8 +5,7 @@ Name:       supertuxkart
 %define betarelease %{nil}
 # set this so the data packages do not need to be updated when only the binary changed:
 # we can't use %%version because OBS mangles that:
-%define majmin ${version%.*.*}
-%define data_version %{majmin}
+%define data_version 1.5
 
 %define orgname net.supertuxkart
 %define appname supertuxkart
