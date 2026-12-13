@@ -36,8 +36,10 @@ Source1:    https://github.com/supertuxkart/stk-assets-mobile/releases/download/
 Source2:    %{name}.svg
 Nosource: 1
 
+# Lets do PatchN for upstream things
 Patch1:       revert-1fb491f-disable-donation-button-on-mobile.patch
 
+# Lets do Patch100 +N for Sailfish things
 Patch100:     SailfishOS-Pulseaudio.patch
 Patch101:     SailfishOS-SailJail.patch
 

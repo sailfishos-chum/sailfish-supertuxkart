@@ -1,0 +1,30 @@
+commit 0a547f1a6c2511971e3aabbb2340ef060f6a9b70
+Author: Peter G. (nephros) <nemo@PGJolla26-I>
+Date:   Mon Nov 30 09:19:38 2026 +0100
+
+    Revert "Disable the donate button on mobile platforms"
+    
+    This reverts commit 1fb491f507216c5d181ccd85f29ff08eca003827.
+
+diff --git a/src/states_screens/credits.cpp b/src/states_screens/credits.cpp
+index 1b244ed16..86289de90 100644
+--- a/src/states_screens/credits.cpp
++++ b/src/states_screens/credits.cpp
+@@ -210,17 +210,6 @@ void CreditsScreen::loadedFromFile()
+         // translations should be just before the last screen
+         m_sections.swap( m_sections.size() - 1, m_sections.size() - 2 );
+     }
+-
+-// The Google Play Store and Apple App Store aggressive policies to get a cut of sales
+-// mean that an included donation button may cause issues.
+-// We disable it for the time being on mobile.
+-#ifdef MOBILE_STK
+-    Widget* w = getWidget<Widget>("donate");
+-    assert(w != NULL);
+-    w->setVisible(false);
+-    w->setActive(false);
+-#endif
+-
+ }   // loadedFromFile
+ 
+ // ----------------------------------------------------------------------------
