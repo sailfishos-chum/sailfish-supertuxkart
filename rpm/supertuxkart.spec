@@ -7,6 +7,8 @@ Name:       supertuxkart
 # set this so the data packages do not need to be updated when only the binary changed:
 # we can't use %%version because OBS mangles that:
 %define data_version 1.5
+%global stk_datadir %{_datadir}/%{name}/data
+
 
 %define orgname net.supertuxkart
 %define appname supertuxkart
@@ -260,7 +262,33 @@ desktop-file-install --delete-original       \
 %dir %{_datadir}/%{name}
 %dir %{_datadir}/%{name}/lib
 %{_datadir}/%{name}/lib/*
+# Game data: some we package, some is in the supertuxkart-data package:
+%{stk_datadir}/
+# These should be in the supertuxkart-data package:
+%exclude %{stk_datadir}/karts
+%exclude %{stk_datadir}/library
+%exclude %{stk_datadir}/models
+%exclude %{stk_datadir}/sfx
+%exclude %{stk_datadir}/textures
+# These should be in the supertuxkart-data subpackages:
+%exclude %{stk_datadir}/music
+%exclude %{stk_datadir}/tracks
+%exclude %{stk_datadir}/ttf
+
+# We don't need these:
 %exclude %{_datadir}/metainfo/net.supertuxkart.SuperTuxKart.metainfo.xml
+%exclude %{stk_datadir}/supertuxkart.1.5
+%exclude %{stk_datadir}/supertuxkart.desktop
+%exclude %{stk_datadir}/supertuxkart.icns
+%exclude %{stk_datadir}/supertuxkart_1024.png
+%exclude %{stk_datadir}/supertuxkart_128.png
+%exclude %{stk_datadir}/supertuxkart_16.png
+%exclude %{stk_datadir}/supertuxkart_256.jpg
+%exclude %{stk_datadir}/supertuxkart_256.png
+%exclude %{stk_datadir}/supertuxkart_32.png
+%exclude %{stk_datadir}/supertuxkart_48.png
+%exclude %{stk_datadir}/supertuxkart_512.png
+%exclude %{stk_datadir}/supertuxkart_64.png
 
 %if %{with angelscript}
 %files -n libangelscript
