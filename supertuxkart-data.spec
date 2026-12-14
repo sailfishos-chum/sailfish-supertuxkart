@@ -25,6 +25,8 @@ BuildRequires:  sailfish-svg2png
 BuildRequires:  desktop-file-utils
 BuildRequires:  fdupes
 
+BuildArch:  noarch
+
 Requires:   %{name}-bin    = %{data_version}
 
 Requires:   %{name}-music  = %{data_version}
