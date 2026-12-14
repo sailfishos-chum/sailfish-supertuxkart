@@ -9,7 +9,7 @@ Name:       supertuxkart-data
 
 %global stk_datadir %{_datadir}/supertuxkart/data
 
-Summary:    Summary:    Extra Game data and assets for %{name}
+Summary:    Extra Game data and assets for %{name}
 Version:    1.5
 Release:    1
 Group:      Games
@@ -21,6 +21,8 @@ Source2:    %{name}.svg
 Source3:    %{name}-link.desktop
 
 BuildRequires:  unzip
+BuildRequires:  sailfish-svg2png
+BuildRequires:  desktop-file-utils
 BuildRequires:  fdupes
 
 Requires:   %{name}-bin    = %{data_version}
@@ -28,6 +30,7 @@ Requires:   %{name}-bin    = %{data_version}
 Requires:   %{name}-music  = %{data_version}
 Requires:   %{name}-tracks = %{data_version}
 Requires:   %{name}-fonts  = %{data_version}
+
 Provides:   %{name}-data   = %{data_version}
 
 %description
@@ -140,6 +143,10 @@ done
 # Create a download link for the assets:
 install -d %{buildroot}%{_datadir}/applications/
 install -Dpm644 %{S:3} %{buildroot}%{_datadir}/applications/
+
+desktop-file-install --delete-original       \
+  --dir %{buildroot}%{_datadir}/applications \
+   %{buildroot}%{_datadir}/applications/*.desktop
 
 %fdupes  %{buildroot}/%{stk_datadir}
 
