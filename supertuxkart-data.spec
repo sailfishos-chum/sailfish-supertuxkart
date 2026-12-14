@@ -109,20 +109,6 @@ Provides:   %{name}-tracks = %{data_version}
 %description -n tracks
 %{summary}.
 
-%package -n fonts
-Summary:    Extra Game data and assets for %{name}
-License:    GPLv3+ and CC-BY and CC-BY-SA and Public Domain
-Group:      Games
-BuildArch:  noarch
-AutoProv:   0
-Requires:   %{name}-bin   = %{data_version}
-
-Requires:   %{name}-data  = %{data_version}
-Provides:   %{name}-fonts = %{data_version}
-
-%description -n fonts
-%{summary}.
-
 %prep
 %__unzip -qq -d data %{S:1}
 
@@ -160,18 +146,9 @@ desktop-file-install --delete-original       \
 %exclude %{stk_datadir}/music/*
 %exclude %{stk_datadir}/tracks/*
 %exclude %{stk_datadir}/ttf/*
-# unnecessary:, TODO: identify and add more to exclude, like icons
-%exclude %{stk_datadir}/po/.gitattributes
-%exclude %{stk_datadir}/po/.gitignore
-%exclude %{stk_datadir}/po/update*.py
-%exclude %{stk_datadir}/optimize_data.sh
-%exclude %{stk_datadir}/po/*.pot
 
 %files -n music
 %{stk_datadir}/music/*
 
 %files -n tracks
 %{stk_datadir}/tracks/*
-
-%files -n fonts
-%{stk_datadir}/ttf/*
