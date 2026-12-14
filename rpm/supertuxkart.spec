@@ -134,7 +134,7 @@ AINote: Some patches written by or assisted-by AI. Upstream policy or code not c
 
 
 
-%package -n fonts
+%package    data-fonts
 Summary:    Extra Game data and assets for %{name}
 License:    GPLv3+ and CC-BY and CC-BY-SA and Public Domain
 Group:      Games
@@ -143,9 +143,9 @@ AutoProv:   0
 Requires:   %{name}-bin   = %{data_version}
 
 Requires:   %{name}-data  = %{data_version}
-Provides:   %{name}-fonts = %{data_version}
+Provides:   %{name}-data-fonts = %{data_version}
 
-%description -n fonts
+%description data-fonts
 %{summary}.
 
 %if %{with angelscript}
@@ -282,13 +282,13 @@ desktop-file-install --delete-original       \
 # These should be in our subpackage:
 %exclude %{stk_datadir}/ttf
 
-# These should be in the supertuxkart-data package:
+# These are in the supertuxkart-data package:
 %exclude %{stk_datadir}/karts
 %exclude %{stk_datadir}/library
 %exclude %{stk_datadir}/models
 %exclude %{stk_datadir}/sfx
 %exclude %{stk_datadir}/textures
-# These should be in the supertuxkart-data subpackages:
+# These are in the supertuxkart-data subpackages:
 %exclude %{stk_datadir}/music
 %exclude %{stk_datadir}/tracks
 
@@ -312,7 +312,7 @@ desktop-file-install --delete-original       \
 %exclude %{stk_datadir}/optimize_data.sh
 %exclude %{stk_datadir}/po/*.pot
 
-%files -n fonts
+%files data-fonts
 %{stk_datadir}/ttf/*
 
 %if %{with angelscript}
