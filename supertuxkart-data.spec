@@ -142,10 +142,8 @@ desktop-file-install --delete-original       \
 # separate packages, own the dir but not the content:
 %dir %{stk_datadir}/music
 %dir %{stk_datadir}/tracks
-%dir %{stk_datadir}/ttf
 %exclude %{stk_datadir}/music/*
 %exclude %{stk_datadir}/tracks/*
-%exclude %{stk_datadir}/ttf/*
 
 %files -n music
 %{stk_datadir}/music/*
