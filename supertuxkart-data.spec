@@ -138,6 +138,8 @@ desktop-file-install --delete-original       \
 
 %files
 %{_datadir}/applications/supertuxkart-data-link.desktop
+%{_datadir}/icons/*/*/apps/*.png
+%exclude %{_datadir}/icons/*/*/apps/*.svg
 %{stk_datadir}/
 # separate packages, own the dir but not the content:
 %dir %{stk_datadir}/music
