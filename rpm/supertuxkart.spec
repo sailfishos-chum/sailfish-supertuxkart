@@ -116,7 +116,7 @@ Categories:
  - Game
 Custom:
   Repo: %{url}
-  PackagingRepo: https://github.com/sailfishos-chum/sailfish-supertuxkart.git (fetch)
+  PackagingRepo: https://github.com/sailfishos-chum/sailfish-supertuxkart
 PackageIcon: https://supertuxkart.net/assets/images/logo.png
 Screenshots:
   - https://supertuxkart.net/generated/assets/wiki/STK1.3_6-800-b585c4962.jpg
