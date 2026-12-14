@@ -30,7 +30,8 @@ URL:        https://supertuxkart.net/Main_Page
 
 # !! Release packages are ~650MB
 #Source0:    https://github.com/supertuxkart/stk-code/releases/download/%%{version}/SuperTuxKart-%%{version}-src.tar.xz
-Source0:    https://github.com/supertuxkart/stk-code/archive/refs/tags/%{version}%{betarelease}.tar.gz
+#Source0:    https://github.com/supertuxkart/stk-code/archive/refs/tags/%%{version}%%{betarelease}.tar.gz
+Source0:    %{name}-%{version}%{betarelease}.tar.gz
 Source1:    https://github.com/supertuxkart/stk-assets-mobile/releases/download/%{version}%{betarelease}/stk-assets-lq.zip
 Source2:    %{name}.svg
 Nosource: 1
@@ -217,7 +218,8 @@ Requires:   libangelscript = %{version}-%{release}
 #%%undefine _missing_build_ids_terminate_build
 
 %prep
-%autosetup -p1 -n  stk-code-%{version}%{betarelease}/stk
+#%%autosetup -p1 -n  stk-code-%%{version}%%{betarelease}/stk
+%autosetup -p1 -n %{name}-%{version}%{betarelease}/stk
 
 %__unzip -qq -d ../stk-assets %{S:1}
 
