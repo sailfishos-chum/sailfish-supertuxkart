@@ -33,7 +33,7 @@ Requires:   %{name}-music  = %{data_version}
 Requires:   %{name}-tracks = %{data_version}
 Requires:   %{name}-fonts  = %{data_version}
 
-Provides:   %{name}-data   = %{data_version}
+Provides:   supertuxkart-data   = %{data_version}
 
 %description
 SuperTuxKart is a 3D open-source arcade racer with a variety of characters,
@@ -91,7 +91,7 @@ BuildArch:  noarch
 AutoProv:   0
 Requires:   supertuxkart-bin = %{data_version}
 
-Requires:   %{name}-data  = %{data_version}
+Requires:   supertuxkart-data = %{data_version}
 Provides:   %{name}-music = %{data_version}
 
 %description music
@@ -105,7 +105,7 @@ BuildArch:  noarch
 AutoProv:   0
 Requires:   supertuxkart-bin = %{data_version}
 
-Requires:   %{name}-data   = %{data_version}
+Requires:   supertuxkart-data = %{data_version}
 Provides:   %{name}-tracks = %{data_version}
 
 %description tracks
