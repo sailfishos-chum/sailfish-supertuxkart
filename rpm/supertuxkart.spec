@@ -133,6 +133,21 @@ AINote: Some patches written by or assisted-by AI. Upstream policy or code not c
 %endif
 
 
+
+%package -n fonts
+Summary:    Extra Game data and assets for %{name}
+License:    GPLv3+ and CC-BY and CC-BY-SA and Public Domain
+Group:      Games
+BuildArch:  noarch
+AutoProv:   0
+Requires:   %{name}-bin   = %{data_version}
+
+Requires:   %{name}-data  = %{data_version}
+Provides:   %{name}-fonts = %{data_version}
+
+%description -n fonts
+%{summary}.
+
 %if %{with angelscript}
 %package -n libangelscript
 Summary:    A game-oriented compiled scripting language
@@ -264,6 +279,9 @@ desktop-file-install --delete-original       \
 %{_datadir}/%{name}/lib/*
 # Game data: some we package, some is in the supertuxkart-data package:
 %{stk_datadir}/
+# These should be in our subpackage:
+%exclude %{stk_datadir}/ttf
+
 # These should be in the supertuxkart-data package:
 %exclude %{stk_datadir}/karts
 %exclude %{stk_datadir}/library
@@ -273,7 +291,6 @@ desktop-file-install --delete-original       \
 # These should be in the supertuxkart-data subpackages:
 %exclude %{stk_datadir}/music
 %exclude %{stk_datadir}/tracks
-%exclude %{stk_datadir}/ttf
 
 # We don't need these:
 %exclude %{_datadir}/metainfo/net.supertuxkart.SuperTuxKart.metainfo.xml
@@ -289,6 +306,14 @@ desktop-file-install --delete-original       \
 %exclude %{stk_datadir}/supertuxkart_48.png
 %exclude %{stk_datadir}/supertuxkart_512.png
 %exclude %{stk_datadir}/supertuxkart_64.png
+%exclude %{stk_datadir}/po/.gitattributes
+%exclude %{stk_datadir}/po/.gitignore
+%exclude %{stk_datadir}/po/update*.py
+%exclude %{stk_datadir}/optimize_data.sh
+%exclude %{stk_datadir}/po/*.pot
+
+%files -n fonts
+%{stk_datadir}/ttf/*
 
 %if %{with angelscript}
 %files -n libangelscript
