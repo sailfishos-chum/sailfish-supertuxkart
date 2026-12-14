@@ -36,9 +36,9 @@ URL:        https://supertuxkart.net/Main_Page
 Source0:    %{name}-%{version}%{betarelease}.tar.gz
 %if %{with assets}
 Source1:    https://github.com/supertuxkart/stk-assets-mobile/releases/download/%{version}%{betarelease}/stk-assets-lq.zip
+Nosource: 1
 %endif
 Source2:    %{name}.svg
-Nosource: 1
 
 # Lets do PatchN for upstream things
 Patch1:       revert-1fb491f-disable-donation-button-on-mobile.patch
