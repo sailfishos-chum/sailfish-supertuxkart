@@ -88,6 +88,9 @@ BuildRequires:  astc-encoder-devel
 BuildRequires:  desktop-file-utils
 BuildRequires:  fdupes
 
+# for 0003-Sailfish-OS-gyro-steering-and-tilt-speed-control-via.patch
+BuildRequires: pkgconfig(Qt5Sensors)
+
 # experimental vulkan support:
 # BuildRequires: pkgconfig(shaderc)
 
@@ -189,6 +192,8 @@ Requires:   libangelscript = %{version}-%{release}
 export CFLAGS="${CFLAGS} -DMESA_EGL_NO_X11_HEADERS -DEGL_NO_X11"
 export CXXFLAGS="${CXXFLAGS} -DMESA_EGL_NO_X11_HEADERS -DEGL_NO_X11"
 
+export CFLAGS="${CFLAGS} -DSAILFISHOS"
+export CXXFLAGS="${CXXFLAGS} -DSAILFISHOS"
 
 # Config notes:
 # if you don't set this you get a very large unstripped binary:
@@ -204,6 +209,7 @@ export CXXFLAGS="${CXXFLAGS} -DMESA_EGL_NO_X11_HEADERS -DEGL_NO_X11"
 # -DNO_SHADERC=ON
 
 %cmake .  \
+    -DSAILFISHOS=ON \
     -DCMAKE_BUILD_TYPE=Release \
     -DCHECK_ASSETS=OFF \
     -DCMAKE_INSTALL_DO_STRIP=ON \
@@ -258,7 +264,7 @@ desktop-file-edit  \
 --set-value=generic \
 --remove-key=PrefersNonDefaultGPU \
 %{buildroot}%{_datadir}/applications/%{name}.desktop
-printf '\n\n[X-Sailjail]\nOrganizationName=%{orgname}\nApplicationName=%{appname}\nPermissions=Audio;Internet\n' \
+printf '\n\n[X-Sailjail]\nOrganizationName=%{orgname}\nApplicationName=%{appname}\nPermissions=Audio;Internet;Sensors\n' \
 >> %{buildroot}%{_datadir}/applications/%{name}.desktop
 printf '\n\n[X-HarbourBackup]\nBackupPathList=~/.config/net.supertuxkart/supertuxkart/config-0.10/\n' \
 >> %{buildroot}%{_datadir}/applications/%{name}.desktop
