@@ -141,7 +141,7 @@ AINote: Some patches written by or assisted-by AI. Upstream policy or code not c
 
 
 %package    data-fonts
-Summary:    Extra Game data and assets for %{name}
+Summary:    Game assets for %{name}
 License:    GPLv3+ and CC-BY and CC-BY-SA and Public Domain
 Group:      Games
 BuildArch:  noarch
@@ -285,6 +285,7 @@ desktop-file-install --delete-original       \
 %{_datadir}/%{name}/lib/*
 # Game data: some we package, some is in the supertuxkart-data package:
 %{stk_datadir}/
+%{stk_datadir}/supertuxkart.1.5
 # These should be in our subpackage:
 %exclude %{stk_datadir}/ttf
 
@@ -300,7 +301,6 @@ desktop-file-install --delete-original       \
 
 # We don't need these:
 %exclude %{_datadir}/metainfo/net.supertuxkart.SuperTuxKart.metainfo.xml
-%exclude %{stk_datadir}/supertuxkart.1.5
 %exclude %{stk_datadir}/supertuxkart.desktop
 %exclude %{stk_datadir}/supertuxkart.icns
 %exclude %{stk_datadir}/supertuxkart_1024.png
