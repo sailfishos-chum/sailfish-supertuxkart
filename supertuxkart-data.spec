@@ -81,7 +81,7 @@ AINote: Some patches written by or assisted-by AI. Upstream policy or code not c
 %endif
 
 
-%package -n music
+%package music
 Summary:    Extra Game data and assets for %{name}
 License:    GPLv3+ and CC-BY and CC-BY-SA and Public Domain
 Group:      Games
@@ -92,10 +92,10 @@ Requires:   %{name}-bin   = %{data_version}
 Requires:   %{name}-data  = %{data_version}
 Provides:   %{name}-music = %{data_version}
 
-%description -n music
+%description music
 %{summary}.
 
-%package -n tracks
+%package tracks
 Summary:    Extra Game data and assets for %{name}
 License:    GPLv3+ and CC-BY and CC-BY-SA and Public Domain
 Group:      Games
@@ -106,7 +106,7 @@ Requires:   %{name}-bin    = %{data_version}
 Requires:   %{name}-data   = %{data_version}
 Provides:   %{name}-tracks = %{data_version}
 
-%description -n tracks
+%description tracks
 %{summary}.
 
 %prep
@@ -147,8 +147,8 @@ desktop-file-install --delete-original       \
 %exclude %{stk_datadir}/music/*
 %exclude %{stk_datadir}/tracks/*
 
-%files -n music
+%files music
 %{stk_datadir}/music/*
 
-%files -n tracks
+%files tracks
 %{stk_datadir}/tracks/*
