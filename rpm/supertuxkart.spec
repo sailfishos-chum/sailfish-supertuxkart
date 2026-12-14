@@ -3,6 +3,7 @@ Name:       supertuxkart
 # set this to %%{nil} if it's not a beta release:
 # betarelease;-beta1
 %define betarelease %{nil}
+
 # set this so the data packages do not need to be updated when only the binary changed:
 # we can't use %%version because OBS mangles that:
 %define data_version 1.5
@@ -14,8 +15,6 @@ Name:       supertuxkart
 %define __provides_exclude_from ^%{_datadir}/%{name}/lib/.*$
 %define __requires_exclude ^lib(squish|angelscript).*$
 
-# build with asset data file
-%bcond_with assets
 # enable SDL3's sdl2compat library instead of SDL2
 %bcond_with sdl2compat
 # per default this is installed.
@@ -34,11 +33,7 @@ URL:        https://supertuxkart.net/Main_Page
 #Source0:    https://github.com/supertuxkart/stk-code/releases/download/%%{version}/SuperTuxKart-%%{version}-src.tar.xz
 #Source0:    https://github.com/supertuxkart/stk-code/archive/refs/tags/%%{version}%%{betarelease}.tar.gz
 Source0:    %{name}-%{version}%{betarelease}.tar.gz
-%if %{with assets}
-Source1:    https://github.com/supertuxkart/stk-assets-mobile/releases/download/%{version}%{betarelease}/stk-assets-lq.zip
-Nosource: 1
-%endif
-Source2:    %{name}.svg
+Source1:    %{name}.svg
 
 # Lets do PatchN for upstream things
 Patch1:       revert-1fb491f-disable-donation-button-on-mobile.patch
@@ -136,66 +131,6 @@ AINote: Some patches written by or assisted-by AI. Upstream policy or code not c
 %endif
 
 
-%if %{with assets}
-%package data
-Summary:    Game data and assets for %{name}
-License:    GPLv3+ and CC-BY and CC-BY-SA and Public Domain
-Group:      Games
-BuildArch:  noarch
-AutoProv:   0
-Requires:   %{name}-bin    = %{data_version}
-
-Requires:   %{name}-music  = %{data_version}
-Requires:   %{name}-tracks = %{data_version}
-Requires:   %{name}-fonts  = %{data_version}
-Provides:   %{name}-data   = %{data_version}
-
-%description data
-%{summary}.
-
-%package music
-Summary:    Extra Game data and assets for %{name}
-License:    GPLv3+ and CC-BY and CC-BY-SA and Public Domain
-Group:      Games
-BuildArch:  noarch
-AutoProv:   0
-Requires:   %{name}-bin   = %{data_version}
-
-Requires:   %{name}-data  = %{data_version}
-Provides:   %{name}-music = %{data_version}
-
-%description music
-%{summary}.
-
-%package tracks
-Summary:    Extra Game data and assets for %{name}
-License:    GPLv3+ and CC-BY and CC-BY-SA and Public Domain
-Group:      Games
-BuildArch:  noarch
-AutoProv:   0
-Requires:   %{name}-bin    = %{data_version}
-
-Requires:   %{name}-data   = %{data_version}
-Provides:   %{name}-tracks = %{data_version}
-
-%description tracks
-%{summary}.
-
-%package fonts
-Summary:    Extra Game data and assets for %{name}
-License:    GPLv3+ and CC-BY and CC-BY-SA and Public Domain
-Group:      Games
-BuildArch:  noarch
-AutoProv:   0
-Requires:   %{name}-bin   = %{data_version}
-
-Requires:   %{name}-data  = %{data_version}
-Provides:   %{name}-fonts = %{data_version}
-
-%description fonts
-%{summary}.
-%endif
-
 %if %{with angelscript}
 %package -n libangelscript
 Summary:    A game-oriented compiled scripting language
@@ -227,10 +162,6 @@ Requires:   libangelscript = %{version}-%{release}
 #%%autosetup -p1 -n  stk-code-%%{version}%%{betarelease}/stk
 %autosetup -p1 -n %{name}-%{version}%{betarelease}/stk
 
-%if %{with assets}
-%__unzip -qq -d ../stk-assets %{S:1}
-%endif
-
 %build
 export CFLAGS="${CFLAGS} -DMESA_EGL_NO_X11_HEADERS -DEGL_NO_X11"
 export CXXFLAGS="${CXXFLAGS} -DMESA_EGL_NO_X11_HEADERS -DEGL_NO_X11"
@@ -251,6 +182,7 @@ export CXXFLAGS="${CXXFLAGS} -DMESA_EGL_NO_X11_HEADERS -DEGL_NO_X11"
 
 %cmake .  \
     -DCMAKE_BUILD_TYPE=Release \
+    -DCHECK_ASSETS=OFF \
     -DCMAKE_INSTALL_DO_STRIP=ON \
     -DCMAKE_INSTALL_FULL_LIBDIR=%{_datadir}/%{name}/lib \
     -DCMAKE_INSTALL_RPATH=%{_datadir}/%{name}/lib/ \
@@ -302,22 +234,11 @@ desktop-file-edit  \
 --set-key=X-Nemo-Application-Type \
 --set-value=generic \
 --remove-key=PrefersNonDefaultGPU \
-%{buildroot}%{_datadir}/applications/supertuxkart.desktop
+%{buildroot}%{_datadir}/applications/%{name}.desktop
 printf '\n\n[X-Sailjail]\nOrganizationName=%{orgname}\nApplicationName=%{appname}\nPermissions=Audio;Internet\n' \
->> %{buildroot}%{_datadir}/applications/supertuxkart.desktop
+>> %{buildroot}%{_datadir}/applications/%{name}.desktop
 printf '\n\n[X-HarbourBackup]\nBackupPathList=~/.config/net.supertuxkart/supertuxkart/config-0.10/\n' \
->> %{buildroot}%{_datadir}/applications/supertuxkart.desktop
-
-# Create a download link for the assets:
-touch %{buildroot}%{_datadir}/applications/supertuxkart-asset-download.desktop
-desktop-file-edit \
---set-name="STK Asset Download" \
---set-icon=supertuxkart \
---set-key=Type \
---set-value=Link \
---set-key=URL \
---set-value="https://github.com/supertuxkart/stk-assets-mobile/releases/download/%{version}%{betarelease}/stk-assets.zip" \
-%{buildroot}%{_datadir}/applications/supertuxkart-asset-download.desktop
+>> %{buildroot}%{_datadir}/applications/%{name}.desktop
 
 desktop-file-install --delete-original       \
   --dir %{buildroot}%{_datadir}/applications             \
@@ -340,33 +261,6 @@ desktop-file-install --delete-original       \
 %dir %{_datadir}/%{name}/lib
 %{_datadir}/%{name}/lib/*
 %exclude %{_datadir}/metainfo/net.supertuxkart.SuperTuxKart.metainfo.xml
-
-%if %{with assets}
-%files data
-%{_datadir}/%{name}/data/
-# separate packages, own the dir but not the content:
-%dir %{_datadir}/%{name}/data/music
-%dir %{_datadir}/%{name}/data/tracks
-%dir %{_datadir}/%{name}/data/ttf
-%exclude %{_datadir}/%{name}/data/music/*
-%exclude %{_datadir}/%{name}/data/tracks/*
-%exclude %{_datadir}/%{name}/data/ttf/*
-# unnecessary:, TODO: identify and add more to exclude, like icons
-%exclude %{_datadir}/%{name}/data/po/.gitattributes
-%exclude %{_datadir}/%{name}/data/po/.gitignore
-%exclude %{_datadir}/%{name}/data/po/update*.py
-%exclude %{_datadir}/%{name}/data/optimize_data.sh
-%exclude %{_datadir}/%{name}/data/po/*.pot
-
-%files music
-%{_datadir}/%{name}/data/music/*
-
-%files tracks
-%{_datadir}/%{name}/data/tracks/*
-
-%files fonts
-%{_datadir}/%{name}/data/ttf/*
-%endif
 
 %if %{with angelscript}
 %files -n libangelscript
