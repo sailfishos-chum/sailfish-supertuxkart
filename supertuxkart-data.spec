@@ -27,7 +27,7 @@ BuildRequires:  fdupes
 
 BuildArch:  noarch
 
-Requires:   %{name}-bin    = %{data_version}
+Requires:   supertuxkart-bin = %{data_version}
 
 Requires:   %{name}-music  = %{data_version}
 Requires:   %{name}-tracks = %{data_version}
@@ -89,7 +89,7 @@ License:    GPLv3+ and CC-BY and CC-BY-SA and Public Domain
 Group:      Games
 BuildArch:  noarch
 AutoProv:   0
-Requires:   %{name}-bin   = %{data_version}
+Requires:   supertuxkart-bin = %{data_version}
 
 Requires:   %{name}-data  = %{data_version}
 Provides:   %{name}-music = %{data_version}
@@ -103,7 +103,7 @@ License:    GPLv3+ and CC-BY and CC-BY-SA and Public Domain
 Group:      Games
 BuildArch:  noarch
 AutoProv:   0
-Requires:   %{name}-bin    = %{data_version}
+Requires:   supertuxkart-bin = %{data_version}
 
 Requires:   %{name}-data   = %{data_version}
 Provides:   %{name}-tracks = %{data_version}
