@@ -9,7 +9,7 @@ Name:       supertuxkart-data
 
 %global stk_datadir %{_datadir}/supertuxkart/data
 
-Summary:    Extra Game data and assets for %{name}
+Summary:    Game data assets for SuperTuxKart
 Version:    1.5
 Release:    1
 Group:      Games
@@ -84,7 +84,7 @@ AINote: Some patches written by or assisted-by AI. Upstream policy or code not c
 
 
 %package music
-Summary:    Extra Game data and assets for %{name}
+Summary:    Game data assets for SuperTuxKart
 License:    GPLv3+ and CC-BY and CC-BY-SA and Public Domain
 Group:      Games
 BuildArch:  noarch
@@ -98,7 +98,7 @@ Provides:   %{name}-music = %{data_version}
 %{summary}.
 
 %package tracks
-Summary:    Extra Game data and assets for %{name}
+Summary:    Game data assets for SuperTuxKart
 License:    GPLv3+ and CC-BY and CC-BY-SA and Public Domain
 Group:      Games
 BuildArch:  noarch
