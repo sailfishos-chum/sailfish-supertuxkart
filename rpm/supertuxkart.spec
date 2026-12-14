@@ -88,6 +88,9 @@ BuildRequires:  astc-encoder-devel
 BuildRequires:  desktop-file-utils
 BuildRequires:  fdupes
 
+# for 0003-Sailfish-OS-gyro-steering-and-tilt-speed-control-via.patch
+BuildRequires: pkgconfig(Qt5Sensors)
+
 # experimental vulkan support:
 # BuildRequires: pkgconfig(shaderc)
 
@@ -258,7 +261,7 @@ desktop-file-edit  \
 --set-value=generic \
 --remove-key=PrefersNonDefaultGPU \
 %{buildroot}%{_datadir}/applications/%{name}.desktop
-printf '\n\n[X-Sailjail]\nOrganizationName=%{orgname}\nApplicationName=%{appname}\nPermissions=Audio;Internet\n' \
+printf '\n\n[X-Sailjail]\nOrganizationName=%{orgname}\nApplicationName=%{appname}\nPermissions=Audio;Internet;Sensors\n' \
 >> %{buildroot}%{_datadir}/applications/%{name}.desktop
 printf '\n\n[X-HarbourBackup]\nBackupPathList=~/.config/net.supertuxkart/supertuxkart/config-0.10/\n' \
 >> %{buildroot}%{_datadir}/applications/%{name}.desktop
