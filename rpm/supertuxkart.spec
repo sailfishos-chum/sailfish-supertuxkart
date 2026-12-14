@@ -222,7 +222,7 @@ rm -rf %{buildroot}%{_prefix}/lib/cmake/Angelscript/
 # generate some icons
 rm -rf %{buildroot}%{_datadir}/icons/hicolor
 install -d %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/
-install -pm644 %{S:2} %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/
+install -pm644 %{S:1} %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/
 for size in 86 108 128 172 256 512; do
 sailfish_svg2png -z 1.0 -f rgba -s 1 1 1 1 1 1 ${size} %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/ %{buildroot}%{_datadir}/icons/hicolor/${size}x${size}/apps/
 done
