@@ -14,6 +14,8 @@ Name:       supertuxkart
 %define __provides_exclude_from ^%{_datadir}/%{name}/lib/.*$
 %define __requires_exclude ^lib(squish|angelscript).*$
 
+# build with asset data file
+%bcond_with assets
 # enable SDL3's sdl2compat library instead of SDL2
 %bcond_with sdl2compat
 # per default this is installed.
@@ -32,7 +34,9 @@ URL:        https://supertuxkart.net/Main_Page
 #Source0:    https://github.com/supertuxkart/stk-code/releases/download/%%{version}/SuperTuxKart-%%{version}-src.tar.xz
 #Source0:    https://github.com/supertuxkart/stk-code/archive/refs/tags/%%{version}%%{betarelease}.tar.gz
 Source0:    %{name}-%{version}%{betarelease}.tar.gz
+%if %{with assets}
 Source1:    https://github.com/supertuxkart/stk-assets-mobile/releases/download/%{version}%{betarelease}/stk-assets-lq.zip
+%endif
 Source2:    %{name}.svg
 Nosource: 1
 
@@ -132,6 +136,7 @@ AINote: Some patches written by or assisted-by AI. Upstream policy or code not c
 %endif
 
 
+%if %{with assets}
 %package data
 Summary:    Game data and assets for %{name}
 License:    GPLv3+ and CC-BY and CC-BY-SA and Public Domain
@@ -189,6 +194,7 @@ Provides:   %{name}-fonts = %{data_version}
 
 %description fonts
 %{summary}.
+%endif
 
 %if %{with angelscript}
 %package -n libangelscript
@@ -221,7 +227,9 @@ Requires:   libangelscript = %{version}-%{release}
 #%%autosetup -p1 -n  stk-code-%%{version}%%{betarelease}/stk
 %autosetup -p1 -n %{name}-%{version}%{betarelease}/stk
 
+%if %{with assets}
 %__unzip -qq -d ../stk-assets %{S:1}
+%endif
 
 %build
 export CFLAGS="${CFLAGS} -DMESA_EGL_NO_X11_HEADERS -DEGL_NO_X11"
@@ -333,6 +341,7 @@ desktop-file-install --delete-original       \
 %{_datadir}/%{name}/lib/*
 %exclude %{_datadir}/metainfo/net.supertuxkart.SuperTuxKart.metainfo.xml
 
+%if %{with assets}
 %files data
 %{_datadir}/%{name}/data/
 # separate packages, own the dir but not the content:
@@ -357,6 +366,7 @@ desktop-file-install --delete-original       \
 
 %files fonts
 %{_datadir}/%{name}/data/ttf/*
+%endif
 
 %if %{with angelscript}
 %files -n libangelscript
