@@ -129,10 +129,6 @@ Provides:   %{name}-fonts = %{data_version}
 install -d %{buildroot}/%{stk_datadir}/
 cp -r data/* %{buildroot}/%{stk_datadir}/
 
-# Create a download link for the assets:
-install -d %{buildroot}%{_datadir}/applications/
-install -Dpm644 %{S:3} %{buildroot}%{_datadir}/applications/
-
 # generate some icons
 rm -rf %{buildroot}%{_datadir}/icons/hicolor
 install -d %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/
@@ -140,6 +136,10 @@ install -pm644 %{S:2} %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/
 for size in 86 108 128 172 256 512; do
 sailfish_svg2png -z 1.0 -f rgba -s 1 1 1 1 1 1 ${size} %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/ %{buildroot}%{_datadir}/icons/hicolor/${size}x${size}/apps/
 done
+
+# Create a download link for the assets:
+install -d %{buildroot}%{_datadir}/applications/
+install -Dpm644 %{S:3} %{buildroot}%{_datadir}/applications/
 
 %fdupes  %{buildroot}/%{stk_datadir}
 
