@@ -43,6 +43,12 @@ Patch1:       revert-1fb491f-disable-donation-button-on-mobile.patch
 # Lets do Patch100 +N for Sailfish things
 Patch100:     SailfishOS-Pulseaudio.patch
 Patch101:     SailfishOS-SailJail.patch
+Patch102:     0001-Work-around-libhybris-TLS-crash-in-the-Mali-driver.patch
+# meanwhile included in SailfishOS-SailJail.patch
+#Patch103:     0002-Create-nested-XDG-data-directories-recursively.patch
+Patch103:     0003-Sailfish-OS-gyro-steering-and-tilt-speed-control-via.patch
+Patch104:     0004-Sailfish-OS-landscape-output-on-the-portrait-composi.patch
+Patch105:     0005-Sailfish-OS-first-run-defaults.patch
 
 Provides:   %{name}-bin  = %{data_version}
 
