@@ -47,6 +47,7 @@ Patch103:     SailfishOS-recursive-data-dirs.patch
 Patch104:     SailfishOS-sensors-tilt-steering.patch
 Patch105:     SailfishOS-landscape.patch
 Patch106:     SailfishOS-first-run-defaults.patch
+Patch107:     SailfishOS-use-system-ca-bundle.patch
 
 Provides:   %{name}-bin  = %{data_version}
 
@@ -310,7 +311,6 @@ desktop-file-install --delete-original       \
 %doc %{stk_datadir}/CREDITS
 # files in root:
 %{stk_datadir}/*.xml
-%{stk_datadir}/cacert.pem
 %{stk_datadir}/country_names.tsv
 %{stk_datadir}/emoji_used.txt
 %{stk_datadir}/localized_name.tsv
@@ -341,6 +341,7 @@ desktop-file-install --delete-original       \
 
 # We don't need these:
 %exclude %{_datadir}/metainfo/net.supertuxkart.SuperTuxKart.metainfo.xml
+%exclude %{stk_datadir}/cacert.pem
 %exclude %{stk_datadir}/SuperTuxKart-Info-iOS.plist
 %exclude %{stk_datadir}/SuperTuxKart-Info.plist
 %exclude %{stk_datadir}/supertuxkart.desktop
