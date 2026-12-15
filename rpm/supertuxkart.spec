@@ -9,7 +9,6 @@ Name:       supertuxkart
 %define data_version 1.5
 %global stk_datadir %{_datadir}/%{name}/data
 
-
 %define orgname net.supertuxkart
 %define appname supertuxkart
 %define angelscript_sover 2.35.1
@@ -23,6 +22,16 @@ Name:       supertuxkart
 # We remove it post-install - but if you need to package it,
 # use the bcond::
 %bcond_with  angelscript
+
+# Some versions of the OBS builder do not generate a build-id, and rpmlint then
+# chokes on this.
+# Seen on: 4.5.0.24_aarch64 4.3.0.15_aarch64 4.2.0.21_aarch64
+
+%if 0%{?sailfishos_version} <= 40500
+%ifarch aarch64
+%global _missing_build_ids_terminate_build 0
+%endif
+%endif
 
 Summary:    3D Kart Racing Game
 Version:    1.5
