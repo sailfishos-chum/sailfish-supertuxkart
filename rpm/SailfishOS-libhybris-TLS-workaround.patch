@@ -1,0 +1,106 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: JimKnopfIoT <48170499+JimKnopfIoT@users.noreply.github.com>
+Date: Sat, 28 Nov 2026 14:18:03 +0100
+Subject: [PATCH 1/5] Work around libhybris TLS crash in the Mali driver
+
+On the Jolla Phone STK crashed in the driver thread "mali-compiler" right
+after GL context creation. The libhybris bionic linker reads its DTV slot
+at TPIDR_EL0 + 0x10, which in glibc threads is the start of the
+executable's static TLS. STK's first TLS variable was g_thread_id = -1.
+
+Link a zero-initialised TLS guard first and store g_thread_id as id + 1,
+so the executable has no .tdata.
+---
+ CMakeLists.txt             |  3 ++-
+ src/sailfish_tls_guard.cpp | 22 ++++++++++++++++++++++
+ src/utils/profiler.cpp     | 15 ++++++++-------
+ 3 files changed, 32 insertions(+), 8 deletions(-)
+ create mode 100644 src/sailfish_tls_guard.cpp
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index ee4ab78..d2d5af5 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -622,7 +622,8 @@ else()
+             endforeach()
+         endif()
+     else()
+-        add_executable(supertuxkart ${STK_SOURCES} ${STK_RESOURCES} ${STK_HEADERS})
++        list(REMOVE_ITEM STK_SOURCES src/sailfish_tls_guard.cpp)
++        add_executable(supertuxkart ${PROJECT_SOURCE_DIR}/src/sailfish_tls_guard.cpp ${STK_SOURCES} ${STK_RESOURCES} ${STK_HEADERS})
+     endif()
+     if (NOT WIN32)
+         target_link_libraries(supertuxkart ${PTHREAD_LIBRARY})
+diff --git a/src/sailfish_tls_guard.cpp b/src/sailfish_tls_guard.cpp
+new file mode 100644
+index 0000000..605141c
+--- /dev/null
++++ b/src/sailfish_tls_guard.cpp
+@@ -0,0 +1,22 @@
++//  SuperTuxKart - libhybris TLS guard
++//
++//  In the GPU driver's threads the libhybris bionic linker reads its DTV slot
++//  at TPIDR_EL0 + 0x10. For glibc threads on aarch64 that is the start of the
++//  executable's static TLS, so a non-zero first TLS variable crashes the
++//  driver (Mali thread "mali-compiler") right after GL context creation.
++//
++//  This must be the first TLS object (listed first in add_executable()), and
++//  the executable must have no .tdata, which would precede .tbss.
++
++#if defined(__linux__) && !defined(ANDROID)
++extern "C" {
++__attribute__((used, aligned(16)))
++thread_local unsigned long long stk_hybris_tls_guard[16];
++
++// Keeps the linker from dropping the guard.
++unsigned long long* stk_hybris_tls_guard_address()
++{
++    return stk_hybris_tls_guard;
++}
++}
++#endif
+diff --git a/src/utils/profiler.cpp b/src/utils/profiler.cpp
+index 2fae603..a811760 100644
+--- a/src/utils/profiler.cpp
++++ b/src/utils/profiler.cpp
+@@ -104,7 +104,8 @@ Profiler::~Profiler()
+ {
+ }   // ~Profiler
+ 
+-thread_local int g_thread_id = -1;
++// id + 1, so it stays in .tbss (see src/sailfish_tls_guard.cpp)
++thread_local int g_thread_id_plus_one = 0;
+ const int MAX_THREADS = 10;
+ //-----------------------------------------------------------------------------
+ /** It is split from the constructor so that it can be avoided allocating
+@@ -115,7 +116,7 @@ void Profiler::init()
+     m_all_threads_data.resize(MAX_THREADS);
+ 
+     // Add this thread to the thread mapping
+-    g_thread_id = 0;
++    g_thread_id_plus_one = 1;
+     m_gpu_times.resize(Q_LAST * m_max_frames);
+ }   // init
+ 
+@@ -147,16 +148,16 @@ void Profiler::reset()
+  *  the mapping, it will assign a new unique id to this thread. */
+ int Profiler::getThreadID()
+ {
+-    if (g_thread_id == -1)
++    if (g_thread_id_plus_one == 0)
+     {
+         if (m_threads_used >= MAX_THREADS)
+         {
+-            g_thread_id = MAX_THREADS - 1;
+-            return g_thread_id;
++            g_thread_id_plus_one = MAX_THREADS;
++            return g_thread_id_plus_one - 1;
+         }
+-        g_thread_id = m_threads_used.fetch_add(1);
++        g_thread_id_plus_one = m_threads_used.fetch_add(1) + 1;
+     }
+-    return g_thread_id;
++    return g_thread_id_plus_one - 1;
+ }   // getThreadID
+ 
+ //-----------------------------------------------------------------------------

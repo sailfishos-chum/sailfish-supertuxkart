@@ -1,0 +1,35 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: JimKnopfIoT <48170499+JimKnopfIoT@users.noreply.github.com>
+Date: Sat, 28 Nov 2026 14:18:03 +0100
+Subject: [PATCH 2/5] Create nested XDG data directories recursively
+
+The Sailfish OS data directory "net.supertuxkart/supertuxkart" has two
+levels. A plain mkdir failed while the parent was missing, and STK fell
+back to the working directory for addons, screenshots and replays.
+---
+ src/io/file_manager.cpp | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/src/io/file_manager.cpp b/src/io/file_manager.cpp
+index 0d9d2ce..876e507 100644
+--- a/src/io/file_manager.cpp
++++ b/src/io/file_manager.cpp
+@@ -1269,7 +1269,7 @@ std::string FileManager::checkAndCreateLinuxDir(const char *env_name,
+         // Do an additional test here, e.g. in case that XDG_DATA_HOME is '/'
+         // and since dir_ok is set, it would not test any of the other options
+         // like $HOME/.local/share
+-        dir_ok = checkAndCreateDirectory(dir+dir_name);
++        dir_ok = checkAndCreateDirectoryP(dir+dir_name);
+         if(!dir_ok)
+             Log::warn("FileManager", "Cannot create $%s/%s.", dir.c_str(),
+                       dir_name);
+@@ -1307,7 +1307,8 @@ std::string FileManager::checkAndCreateLinuxDir(const char *env_name,
+ 
+     if(dir.size()>0 && dir[dir.size()-1]!='/') dir += "/";
+     dir += dir_name;
+-    dir_ok = checkAndCreateDirectory(dir);
++    // dir_name may contain '/' (e.g. "net.supertuxkart/supertuxkart")
++    dir_ok = checkAndCreateDirectoryP(dir);
+     if(!dir_ok)
+     {
+         // If the directory can not be created

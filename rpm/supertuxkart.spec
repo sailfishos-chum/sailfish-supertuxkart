@@ -43,6 +43,11 @@ Patch1:       revert-1fb491f-disable-donation-button-on-mobile.patch
 # Lets do Patch100 +N for Sailfish things
 Patch100:     SailfishOS-Pulseaudio.patch
 Patch101:     SailfishOS-SailJail.patch
+Patch102:     SailfishOS-libhybris-TLS-workaround.patch
+Patch103:     SailfishOS-recursive-data-dirs.patch
+Patch104:     SailfishOS-sensors-tilt-steering.patch
+Patch105:     SailfishOS-landscape.patch
+Patch106:     SailfishOS-first-run-defaults.patch
 
 Provides:   %{name}-bin  = %{data_version}
 
@@ -72,6 +77,8 @@ BuildRequires:  pkgconfig(ogg)
 BuildRequires:  pkgconfig(vorbis)
 BuildRequires:  pkgconfig(sqlite3)
 BuildRequires:  pkgconfig(zlib)
+BuildRequires:  pkgconfig(Qt5Sensors)
+Requires:       qt5-qtsensors-plugin-sensorfw
 BuildRequires:  cmake
 BuildRequires:  unzip
 BuildRequires:  patchelf
@@ -180,8 +187,8 @@ Requires:   libangelscript = %{version}-%{release}
 %autosetup -p1 -n %{name}-%{version}%{betarelease}/stk
 
 %build
-export CFLAGS="${CFLAGS} -DMESA_EGL_NO_X11_HEADERS -DEGL_NO_X11"
-export CXXFLAGS="${CXXFLAGS} -DMESA_EGL_NO_X11_HEADERS -DEGL_NO_X11"
+export CFLAGS="${CFLAGS} -DMESA_EGL_NO_X11_HEADERS -DEGL_NO_X11 -DSAILFISHOS"
+export CXXFLAGS="${CXXFLAGS} -DMESA_EGL_NO_X11_HEADERS -DEGL_NO_X11 -DSAILFISHOS"
 
 
 # Config notes:
@@ -210,7 +217,8 @@ export CXXFLAGS="${CXXFLAGS} -DMESA_EGL_NO_X11_HEADERS -DEGL_NO_X11"
     -DUSE_WIIUSE=OFF \
     -DUSE_SYSTEM_ENET=OFF \
     -DUSE_IPV6=ON \
-    -DNO_SHADERC=ON
+    -DNO_SHADERC=ON \
+    -DSAILFISHOS=ON
 
 %cmake_build
 
@@ -252,7 +260,7 @@ desktop-file-edit  \
 --set-value=generic \
 --remove-key=PrefersNonDefaultGPU \
 %{buildroot}%{_datadir}/applications/%{name}.desktop
-printf '\n\n[X-Sailjail]\nOrganizationName=%{orgname}\nApplicationName=%{appname}\nPermissions=Audio;Internet\n' \
+printf '\n\n[X-Sailjail]\nOrganizationName=%{orgname}\nApplicationName=%{appname}\nPermissions=Audio;Internet;Sensors\n' \
 >> %{buildroot}%{_datadir}/applications/%{name}.desktop
 printf '\n\n[X-HarbourBackup]\nBackupPathList=~/.config/net.supertuxkart/supertuxkart/config-0.10/\n' \
 >> %{buildroot}%{_datadir}/applications/%{name}.desktop
