@@ -306,23 +306,43 @@ desktop-file-install --delete-original       \
 %dir %{_datadir}/%{name}/lib
 %{_datadir}/%{name}/lib/*
 # Game data: some we package, some is in the supertuxkart-data package:
-%{stk_datadir}/
+%dir %{stk_datadir}
+%doc %{stk_datadir}/CREDITS
+# files in root:
+%{stk_datadir}/*.xml
+%{stk_datadir}/cacert.pem
+%{stk_datadir}/country_names.tsv
+%{stk_datadir}/emoji_used.txt
+%{stk_datadir}/localized_name.tsv
 %{stk_datadir}/supertuxkart.1.5
+%{stk_datadir}/thaidict.txt
+# subdirs:
+%{stk_datadir}/challenges/
+%{stk_datadir}/gamerzilla/
+%{stk_datadir}/gfx/
+%{stk_datadir}/grandprix/
+%{stk_datadir}/gui/
+%{stk_datadir}/po
+%{stk_datadir}/shaders/
+%{stk_datadir}/skins/
+%{stk_datadir}/replay/
 # These should be in our subpackage:
 %exclude %{stk_datadir}/ttf
 
 # These are in the supertuxkart-data package:
-%exclude %{stk_datadir}/karts
-%exclude %{stk_datadir}/library
-%exclude %{stk_datadir}/models
-%exclude %{stk_datadir}/sfx
-%exclude %{stk_datadir}/textures
+#%%exclude %%{stk_datadir}/karts
+#%%exclude %%{stk_datadir}/library
+#%%exclude %%{stk_datadir}/models
+#%%exclude %%{stk_datadir}/sfx
+#%%exclude %%{stk_datadir}/textures
 # These are in the supertuxkart-data subpackages:
-%exclude %{stk_datadir}/music
-%exclude %{stk_datadir}/tracks
+#%%exclude %%{stk_datadir}/music
+#%%exclude %%{stk_datadir}/tracks
 
 # We don't need these:
 %exclude %{_datadir}/metainfo/net.supertuxkart.SuperTuxKart.metainfo.xml
+%exclude %{stk_datadir}/SuperTuxKart-Info-iOS.plist
+%exclude %{stk_datadir}/SuperTuxKart-Info.plist
 %exclude %{stk_datadir}/supertuxkart.desktop
 %exclude %{stk_datadir}/supertuxkart.icns
 %exclude %{stk_datadir}/supertuxkart_1024.png
@@ -334,13 +354,16 @@ desktop-file-install --delete-original       \
 %exclude %{stk_datadir}/supertuxkart_48.png
 %exclude %{stk_datadir}/supertuxkart_512.png
 %exclude %{stk_datadir}/supertuxkart_64.png
+%exclude %{stk_datadir}/optimize_data.sh
 %exclude %{stk_datadir}/po/.gitattributes
 %exclude %{stk_datadir}/po/.gitignore
+%exclude %{stk_datadir}/po/extract_strings_from_XML.py
 %exclude %{stk_datadir}/po/update*.py
-%exclude %{stk_datadir}/optimize_data.sh
 %exclude %{stk_datadir}/po/*.pot
+%exclude %{stk_datadir}/skins/SKIN_MAKING.md
 
 %files data-fonts
+%dir %{stk_datadir}/ttf
 %{stk_datadir}/ttf/*
 
 %if %{with angelscript}
@@ -352,3 +375,4 @@ desktop-file-install --delete-original       \
 %{_prefix}/lib/libangelscript.so
 %{_prefix}/lib/cmake/Angelscript/
 %endif
+
