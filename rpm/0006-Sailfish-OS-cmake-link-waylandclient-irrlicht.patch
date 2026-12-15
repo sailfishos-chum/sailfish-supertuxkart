@@ -1,0 +1,25 @@
+diff --git a/lib/irrlicht/CMakeLists.txt b/lib/irrlicht/CMakeLists.txt
+index 456886322..24f6abe92 100644
+--- a/lib/irrlicht/CMakeLists.txt
++++ b/lib/irrlicht/CMakeLists.txt
+@@ -30,6 +30,10 @@ else()
+     add_definitions(-DNO_IRR_COMPILE_WITH_VULKAN_)
+ endif()
+ 
++if(SAILFISHOS)
++    find_package(Wayland REQUIRED)
++endif()
++
+ if(APPLE AND NOT IOS)
+     include_directories("${CMAKE_CURRENT_SOURCE_DIR}/source/Irrlicht/MacOSX" "${CMAKE_CURRENT_SOURCE_DIR}/source/Irrlicht")
+     set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -arch ${ARCHFLAGS}")
+@@ -566,6 +570,9 @@ target_link_libraries(stkirrlicht ${ZLIB_LIBRARY})
+ 
+ if(NOT SERVER_ONLY)
+     target_link_libraries(stkirrlicht ${PNG_LIBRARY} ${JPEG_LIBRARY})
++    if(SAILFISHOS)
++        target_link_libraries(stkirrlicht ${WAYLAND_CLIENT_LIBRARY})
++    endif()
+ endif()
+ 
+ if(WIN32)

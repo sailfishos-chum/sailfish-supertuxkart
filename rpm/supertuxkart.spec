@@ -49,6 +49,7 @@ Patch102:     0001-Work-around-libhybris-TLS-crash-in-the-Mali-driver.patch
 Patch103:     0003-Sailfish-OS-gyro-steering-and-tilt-speed-control-via.patch
 Patch104:     0004-Sailfish-OS-landscape-output-on-the-portrait-composi.patch
 Patch105:     0005-Sailfish-OS-first-run-defaults.patch
+Patch106:     0006-Sailfish-OS-cmake-link-waylandclient-irrlicht.patch
 
 Provides:   %{name}-bin  = %{data_version}
 
@@ -65,6 +66,7 @@ BuildRequires:  pkgconfig(SDL2_ttf)
 BuildRequires:  pkgconfig(egl)
 BuildRequires:  pkgconfig(glesv2)
 BuildRequires:  pkgconfig(wayland-client)
+BuildRequires:  pkgconfig(xkbcommon)
 BuildRequires:  pkgconfig(wayland-egl)
 BuildRequires:  pkgconfig(openal)
 BuildRequires:  pkgconfig(openssl)
