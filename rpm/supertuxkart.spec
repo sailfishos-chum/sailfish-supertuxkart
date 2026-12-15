@@ -142,7 +142,7 @@ Screenshots:
 Links:
   Homepage: %{url}
   Help: https://forum.sailfishos.org/t/22897
-AIScore: C
+AIRating: C
 AINote: Some patches written by or assisted-by AI. Upstream policy or code not checked.
 %endif
 
