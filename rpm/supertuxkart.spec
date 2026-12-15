@@ -192,6 +192,8 @@ Requires:   libangelscript = %{version}-%{release}
 export CFLAGS="${CFLAGS} -DMESA_EGL_NO_X11_HEADERS -DEGL_NO_X11"
 export CXXFLAGS="${CXXFLAGS} -DMESA_EGL_NO_X11_HEADERS -DEGL_NO_X11"
 
+export CFLAGS="${CFLAGS} -DSAILFISHOS"
+export CXXFLAGS="${CXXFLAGS} -DSAILFISHOS"
 
 # Config notes:
 # if you don't set this you get a very large unstripped binary:
