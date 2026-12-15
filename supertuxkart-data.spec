@@ -39,24 +39,11 @@ Provides:   supertuxkart-data   = %{data_version}
 SuperTuxKart is a 3D open-source arcade racer with a variety of characters,
 tracks, and modes to play.
 
+This package contains the Low resolution assets suitable for mobile use.
+You can download higher quality ones and use them instead. A link to the download
+location is provided as a Launcher icon.
+
 WARNING: This will require about 200MB on the root partition!
-
-On first launch, be sure to go into the Settings and adjust resolution,
-graphics settings, and enable touch screen support.
-
-See the SFOS Forum (discussion link) for details.
-
-This build for Sailfish OS uses the locations:
-
-    Assets: /usr/share/supertuxkart/data
-
-    User Config: ~/.config/net.supertuxkart/supertuxkart
-
-    User Data:   ~/.local/share/net.supertuxkart/supertuxkart
-
-These are the Low resolution assets. You can download higher quality ones
-and use them. A link to the download location is provided as a Launcher
-icon.
 
 %if 0%{?_chum}
 Title: SuperTuxKart Data
@@ -66,22 +53,11 @@ Categories:
  - Game
 Custom:
   Repo: %{url}
-  PackagingRepo: https://github.com/sailfishos-chum/sailfish-supertuxkart.git (fetch)
+  PackagingRepo: https://github.com/sailfishos-chum/sailfish-supertuxkart
 PackageIcon: https://supertuxkart.net/assets/images/logo.png
-Screenshots:
-  - https://supertuxkart.net/generated/assets/wiki/STK1.3_6-800-b585c4962.jpg
-  - https://supertuxkart.net/generated/assets/wiki/STK1.3_5-800-59815c9d9.jpg
-  - https://supertuxkart.net/generated/assets/wiki/STK1.3_4-800-2af6c383a.jpg
-  - https://supertuxkart.net/generated/assets/wiki/STK1.3_3-800-0ac38fe5a.jpg
-  - https://supertuxkart.net/generated/assets/wiki/STK1.3_2-800-08bbf5c0c.jpg
-  - https://supertuxkart.net/generated/assets/wiki/STK1.3_1-800-a45abd9dd.jpg
-Links:
-  Homepage: %{url}
-  Help: https://forum.sailfishos.org/t/22897
-AIScore: C
-AINote: Some patches written by or assisted-by AI. Upstream policy or code not checked.
+AIRating: X
+AINote: Upstream policy or code not checked.
 %endif
-
 
 %package music
 Summary:    Game data assets for SuperTuxKart
@@ -97,6 +73,21 @@ Provides:   %{name}-music = %{data_version}
 %description music
 %{summary}.
 
+%if 0%{?_chum}
+Title: SuperTuxKart Music Data
+Type: addon
+PackagedBy: nephros and JimKnopfIoT
+Categories:
+ - Game
+Custom:
+  Repo: %{url}
+  PackagingRepo: https://github.com/sailfishos-chum/sailfish-supertuxkart
+PackageIcon: https://supertuxkart.net/assets/images/logo.png
+AIRating: X
+AINote: Upstream policy or code not checked.
+%endif
+
+
 %package tracks
 Summary:    Game data assets for SuperTuxKart
 License:    GPLv3+ and CC-BY and CC-BY-SA and Public Domain
@@ -110,6 +101,21 @@ Provides:   %{name}-tracks = %{data_version}
 
 %description tracks
 %{summary}.
+
+%if 0%{?_chum}
+Title: SuperTuxKart Track Data
+Type: addon
+PackagedBy: nephros and JimKnopfIoT
+Categories:
+ - Game
+Custom:
+  Repo: %{url}
+  PackagingRepo: https://github.com/sailfishos-chum/sailfish-supertuxkart
+PackageIcon: https://supertuxkart.net/assets/images/logo.png
+AIRating: X
+AINote: Upstream policy or code not checked.
+%endif
+
 
 %prep
 %__unzip -qq -d data %{S:1}
@@ -142,7 +148,7 @@ desktop-file-install --delete-original       \
 %{_datadir}/applications/supertuxkart-data-link.desktop
 %{_datadir}/icons/*/*/apps/*.png
 %exclude %{_datadir}/icons/*/*/apps/*.svg
-%{stk_datadir}/
+%{stk_datadir}/*
 # separate packages, own the dir but not the content:
 %dir %{stk_datadir}/music
 %dir %{stk_datadir}/tracks
