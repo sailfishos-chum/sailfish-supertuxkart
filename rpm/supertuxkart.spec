@@ -27,7 +27,6 @@ Name:       supertuxkart
 Summary:    3D Kart Racing Game
 Version:    1.5
 Release:    1
-Group:      Games
 License:    GPLv3+
 URL:        https://supertuxkart.net/Main_Page
 
@@ -151,7 +150,6 @@ AINote: Some patches written by or assisted-by AI. Upstream policy or code not c
 %package    data-fonts
 Summary:    Game assets for %{name}
 License:    GPLv3+ and CC-BY and CC-BY-SA and Public Domain
-Group:      Games
 BuildArch:  noarch
 AutoProv:   0
 Requires:   %{name}-bin   = %{data_version}
@@ -161,6 +159,21 @@ Provides:   %{name}-data-fonts = %{data_version}
 
 %description data-fonts
 %{summary}.
+
+%if 0%{?_chum}
+Title: SuperTuxKart Font Data
+Type: addon
+PackagedBy: nephros and JimKnopfIoT
+Categories:
+ - Game
+Custom:
+  Repo: %{url}
+  PackagingRepo: https://github.com/sailfishos-chum/sailfish-supertuxkart
+PackageIcon: https://supertuxkart.net/assets/images/logo.png
+AIRating: X
+AINote: Upstream policy or code not checked.
+%endif
+
 
 %if %{with angelscript}
 %package -n libangelscript
