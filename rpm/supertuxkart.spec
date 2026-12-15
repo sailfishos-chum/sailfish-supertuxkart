@@ -341,8 +341,6 @@ desktop-file-install --delete-original       \
 %exclude %{stk_datadir}/po/*.pot
 
 %files data-fonts
-%license data/ttf/SIL Open Font License.txt
-%license data/ttf/LICENSE
 %{stk_datadir}/ttf/*
 
 %if %{with angelscript}
