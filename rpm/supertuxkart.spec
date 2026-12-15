@@ -116,6 +116,12 @@ Low resolution assets are included. You can download higher quality ones
 and use them. A link to the download location is provided as a Launcher
 icon.
 
+The landscape rotation feature can be controlled with thid environment variable:
+
+    STK_SFOS_ROTATION: 90 (default), 270, 0 = off.
+
+If you have problems using the touch input, set STK_SFOS_TOUCH_DEBUG to any value.
+
 %if 0%{?_chum}
 Title: SuperTuxKart
 Type: desktop-application
