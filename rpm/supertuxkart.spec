@@ -131,6 +131,9 @@ The landscape rotation feature can be controlled with thid environment variable:
 
 If you have problems using the touch input, set STK_SFOS_TOUCH_DEBUG to any value.
 
+We request the Camera permission, because that also grants access to the gyro
+and accel Sensors.  Camera is not actually used by the App.
+
 %if 0%{?_chum}
 Title: SuperTuxKart
 Type: desktop-application
@@ -283,6 +286,8 @@ sailfish_svg2png -z 1.0 -f rgba -s 1 1 1 1 1 1 ${size} %{buildroot}%{_datadir}/i
 done
 
 # Edit the main .desktop file for Sailjail
+# we need Sensors, but that is an internal permission.
+# but, either Camera or Location pull in Sensors. So, request Camera.
 desktop-file-edit  \
 --set-key=Exec \
 --set-value="/usr/bin/supertuxkart --no-console-log --log=4" \
@@ -290,7 +295,7 @@ desktop-file-edit  \
 --set-value=generic \
 --remove-key=PrefersNonDefaultGPU \
 %{buildroot}%{_datadir}/applications/%{name}.desktop
-printf '\n\n[X-Sailjail]\nOrganizationName=%{orgname}\nApplicationName=%{appname}\nPermissions=Audio;Internet;Sensors\n' \
+printf '\n\n[X-Sailjail]\nOrganizationName=%{orgname}\nApplicationName=%{appname}\nPermissions=Audio;Internet;Camera\n' \
 >> %{buildroot}%{_datadir}/applications/%{name}.desktop
 printf '\n\n[X-HarbourBackup]\nBackupPathList=~/.config/net.supertuxkart/supertuxkart/config-0.10/\n' \
 >> %{buildroot}%{_datadir}/applications/%{name}.desktop
